@@ -7,6 +7,7 @@ const committee = [
   { name: "Om Patange", affiliation: "UCL", photo: "./assets/committee/Om Patange.png" },
   { name: "Julia Riedl", affiliation: "MRC LMS", photo: "./assets/committee/Julia Riedl.jpg" },
   { name: "Samuel Rigg", affiliation: "UCL", photo: "./assets/committee/Samuel Rigg.jpg" },
+  { name: "Hiba Daghar", affiliation: "UCL"},
 ];
 
 const pastCommittee = [
