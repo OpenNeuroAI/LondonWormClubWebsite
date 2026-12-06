@@ -1,19 +1,19 @@
 /* London Worm Club — static site behaviour and shared data rendering. */
 
 const committee = [
-  { name: "Matan-Elle Cohen", affiliation: "UCL", photo: "./assets/committee/Matan-Elle Cohen.jpeg" },
   { name: "Anna Gavrilova", affiliation: "UCL", photo: "./assets/committee/Anna Gavrilova.PNG" },
   { name: "Padraig Gleeson", affiliation: "UCL", photo: "./assets/committee/Padraig Gleeson.png" },
   { name: "Om Patange", affiliation: "UCL", photo: "./assets/committee/Om Patange.png" },
   { name: "Julia Riedl", affiliation: "MRC LMS", photo: "./assets/committee/Julia Riedl.jpg" },
   { name: "Samuel Rigg", affiliation: "UCL", photo: "./assets/committee/Samuel Rigg.jpg" },
-  { name: "Hiba Daghar", affiliation: "UCL"},
+  { name: "Hiba Daghar", affiliation: "UCL", photo: "./assets/committee/hiba.JPG" },
 ];
 
 const pastCommittee = [
   { name: "Mar Ferrando Marco", affiliation: "Imperial College" },
   { name: "Arantza Barrios", affiliation: "UCL" },
   { name: "Andre Brown", affiliation: "Imperial College / MRC LMS" },
+  { name: "Matan-Elle Cohen", affiliation: "UCL" },
 ];
 
 const initials = (name) =>
@@ -125,7 +125,97 @@ function setupCollapsibles() {
   });
 }
 
+function setupPhotoLightbox() {
+  const gallery = document.querySelector(".meeting-photo-options");
+  if (!gallery) return;
+
+  const photos = [...gallery.querySelectorAll(".photo-option-grid-strip img")];
+  if (!photos.length) return;
+
+  const dialog = document.createElement("dialog");
+  dialog.className = "photo-lightbox";
+  dialog.setAttribute("aria-label", "Expanded meeting photo");
+  dialog.innerHTML = `
+    <div class="photo-lightbox-content">
+      <button class="photo-lightbox-close" type="button" aria-label="Close photo viewer" data-lightbox-close>×</button>
+      <button class="photo-lightbox-nav photo-lightbox-prev" type="button" aria-label="Previous photo" data-lightbox-prev>‹</button>
+      <figure>
+        <img class="photo-lightbox-image" alt="" />
+        <figcaption class="photo-lightbox-caption"></figcaption>
+      </figure>
+      <button class="photo-lightbox-nav photo-lightbox-next" type="button" aria-label="Next photo" data-lightbox-next>›</button>
+      <p class="photo-lightbox-count" aria-live="polite"></p>
+    </div>`;
+  document.body.append(dialog);
+
+  const lightboxImage = dialog.querySelector(".photo-lightbox-image");
+  const caption = dialog.querySelector(".photo-lightbox-caption");
+  const count = dialog.querySelector(".photo-lightbox-count");
+  const closeButton = dialog.querySelector(".photo-lightbox-close");
+  let activeIndex = 0;
+  let lastTrigger = null;
+
+  const updatePhoto = () => {
+    const photo = photos[activeIndex];
+    lightboxImage.src = photo.currentSrc || photo.src;
+    lightboxImage.alt = photo.alt;
+    caption.textContent = photo.alt;
+    count.textContent = `${activeIndex + 1} of ${photos.length}`;
+  };
+
+  const openPhoto = (index, trigger) => {
+    activeIndex = index;
+    lastTrigger = trigger;
+    updatePhoto();
+    dialog.showModal();
+    closeButton.focus();
+  };
+
+  const closePhoto = () => {
+    dialog.close();
+    lastTrigger?.focus();
+  };
+
+  photos.forEach((photo, index) => {
+    photo.tabIndex = 0;
+    photo.setAttribute("role", "button");
+    photo.setAttribute("aria-label", `Enlarge photo ${index + 1}`);
+    photo.addEventListener("click", () => openPhoto(index, photo));
+    photo.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openPhoto(index, photo);
+      }
+    });
+  });
+
+  dialog.querySelector("[data-lightbox-prev]").addEventListener("click", () => {
+    activeIndex = (activeIndex - 1 + photos.length) % photos.length;
+    updatePhoto();
+  });
+  dialog.querySelector("[data-lightbox-next]").addEventListener("click", () => {
+    activeIndex = (activeIndex + 1) % photos.length;
+    updatePhoto();
+  });
+  dialog.querySelectorAll("[data-lightbox-close]").forEach((element) => {
+    element.addEventListener("click", closePhoto);
+  });
+  dialog.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      activeIndex = (activeIndex - 1 + photos.length) % photos.length;
+      updatePhoto();
+    }
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      activeIndex = (activeIndex + 1) % photos.length;
+      updatePhoto();
+    }
+  });
+}
+
 renderCommittee();
 setupNav();
 markActiveNav();
 setupCollapsibles();
+setupPhotoLightbox();
