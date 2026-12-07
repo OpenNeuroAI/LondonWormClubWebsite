@@ -728,6 +728,193 @@ main {
   margin-top: 1.5rem;
 }
 
+.meeting-photo-options {
+  display: grid;
+  gap: 2rem;
+  margin-block: 1rem 2rem;
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) + 4px);
+  background: color-mix(in oklab, var(--card) 72%, var(--secondary));
+}
+.meeting-body > .meeting-photo-options {
+  margin: 2rem -1.5rem -1.5rem;
+  padding: 1.25rem 1.5rem 1.5rem;
+  border-right: 0;
+  border-bottom: 0;
+  border-left: 0;
+  border-radius: 0;
+}
+.photo-options-intro {
+  display: grid;
+  gap: 0.45rem;
+}
+.photo-options-intro h3 {
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+.photo-options-intro p:last-child,
+.photo-option-heading p {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+.photo-layout-option {
+  display: grid;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+.photo-option-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+.photo-option-heading h4 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+.photo-option-grid {
+  display: grid;
+  gap: 0.75rem;
+}
+.photo-option-grid figure {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  margin: 0;
+  border-radius: var(--radius);
+  background: var(--navy-deep);
+}
+.photo-option-grid img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.photo-option-grid figcaption {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  padding: 0.2rem 0.45rem;
+  border-radius: 999px;
+  background: oklch(0.12 0.03 245 / 0.75);
+  color: var(--primary-foreground);
+  font-size: 0.68rem;
+}
+.photo-option-grid-strip {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.photo-option-grid-strip figure {
+  aspect-ratio: 4 / 3;
+}
+.photo-option-grid-strip img {
+  cursor: zoom-in;
+}
+
+.photo-lightbox {
+  width: min(94vw, 84rem);
+  max-width: none;
+  max-height: 92vh;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: transparent;
+}
+.photo-lightbox::backdrop {
+  background: oklch(0.08 0.025 245 / 0.88);
+  backdrop-filter: blur(5px);
+}
+.photo-lightbox-content {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+}
+.photo-lightbox figure {
+  grid-column: 2;
+  min-width: 0;
+  margin: 0;
+  text-align: center;
+}
+.photo-lightbox-image {
+  display: block;
+  width: 100%;
+  max-height: 78vh;
+  object-fit: contain;
+  border-radius: var(--radius);
+  box-shadow: 0 1rem 3rem oklch(0 0 0 / 0.35);
+}
+.photo-lightbox-caption {
+  margin-top: 0.75rem;
+  color: var(--primary-foreground);
+  font-size: 0.875rem;
+}
+.photo-lightbox-nav,
+.photo-lightbox-close {
+  display: grid;
+  place-items: center;
+  border: 1px solid color-mix(in oklab, var(--primary-foreground) 30%, transparent);
+  background: color-mix(in oklab, var(--navy-deep) 86%, transparent);
+  color: var(--primary-foreground);
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.photo-lightbox-nav:hover,
+.photo-lightbox-close:hover {
+  background: var(--primary);
+  transform: scale(1.05);
+}
+.photo-lightbox-nav {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 999px;
+  font-size: 2.25rem;
+  line-height: 1;
+}
+.photo-lightbox-close {
+  position: absolute;
+  top: -0.75rem;
+  right: -0.75rem;
+  z-index: 1;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+.photo-lightbox-count {
+  position: absolute;
+  right: 0;
+  bottom: -1.75rem;
+  left: 0;
+  color: color-mix(in oklab, var(--primary-foreground) 70%, transparent);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+@media (max-width: 560px) {
+  .meeting-photo-options {
+    padding: 1rem;
+  }
+  .photo-option-grid-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .photo-lightbox-content {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0.4rem;
+  }
+  .photo-lightbox-nav {
+    width: 2.25rem;
+    height: 2.25rem;
+    font-size: 1.75rem;
+  }
+  .photo-lightbox-close {
+    top: -0.5rem;
+    right: -0.25rem;
+  }
+}
+
 /* ---------- people ---------- */
 
 .person {
