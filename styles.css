@@ -641,6 +641,11 @@ main {
 
 .meeting {
   overflow: hidden;
+  scroll-margin-top: 5rem;
+}
+.meeting:target {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
 }
 .meeting-grid {
   display: grid;
@@ -744,6 +749,40 @@ main {
   border-bottom: 0;
   border-left: 0;
   border-radius: 0;
+}
+.meeting-sponsors {
+  display: grid;
+  gap: 1rem;
+  margin: 2rem -1.5rem -1.5rem;
+  padding: 1.25rem 1.5rem 1.5rem;
+  border-top: 1px solid var(--border);
+  background: color-mix(in oklab, var(--card) 72%, var(--secondary));
+}
+/* when photos and sponsors are both present, stack the two bands flush */
+.meeting-body > .meeting-photo-options:has(+ .meeting-sponsors) {
+  margin-bottom: 0;
+}
+.meeting-photo-options + .meeting-sponsors {
+  margin-top: 0;
+}
+.meeting-sponsor-logos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.meeting-sponsor-logos .partner-slot {
+  width: 11rem;
+  height: 4.5rem;
+  padding: 0.6rem 0.9rem;
+  background-color: var(--card);
+  transition: border-color 0.15s;
+}
+.meeting-sponsor-logos .partner-slot:hover {
+  border-color: var(--teal);
+}
+.meeting-sponsor-logos .partner-logo {
+  width: 100%;
+  height: 3.1rem;
 }
 .photo-options-intro {
   display: grid;
